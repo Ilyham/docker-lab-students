@@ -359,22 +359,21 @@ docker save advice:2 -o advice.tar     <span class="c"># весь образ о�
 </section>
 
 <section class="slide">
-  <h2><span class="tag">lab2 / task08</span>Игровой сервер: 2048 → Minecraft</h2>
-  <p><b>Разминка — 2048:</b> nginx раздаёт вашу папку
-  (<code>:ro</code>). Правка <code>&lt;title&gt;</code> видна сразу —
-  bind mount, не COPY.</p>
-  <p><b>Основное — Minecraft:</b></p>
-  <pre>docker run -d -p ПОРТ:25565 -e EULA=TRUE \
-  -v ТОМ:/data itzg/minecraft-server</pre>
-  <ol>
-    <li>без <code>EULA=TRUE</code> сервер умирает сразу — читаем логи</li>
-    <li>ждём <code>Done!</code> в <code>docker logs -f</code></li>
-    <li>клиент → сетевая игра → <code>localhost</code></li>
-    <li>поставили блоки → <code>rm -f</code> → запуск с тем же томом →
-    <span class="hl">мир на месте</span></li>
-  </ol>
-  <p class="note">Тот же принцип, что у MySQL в task01:
-  данные — в томе, контейнер — расходник.</p>
+  <h2><span class="tag">lab2 / task08</span>Игровой сервер: 2048 и ещё одна</h2>
+  <p><b>Что делаем:</b> поднимаем браузерные игры — 2048, затем
+  Hextris или Floppy Bird. Играем прямо в браузере.</p>
+  <pre>git clone https://github.com/gabrielecirulli/2048.git
+docker run -d -p ПОРТ:80 \
+  -v ~/2048:/usr/share/nginx/html:ro nginx</pre>
+  <p><b>Логика:</b> игра — это просто статика (html/js); nginx
+  отдаёт вашу папку. <code>:ro</code> — контейнер читает, но не меняет.</p>
+  <p><b>Вторая игра рядом:</b> тот же образ, <span class="hl">другой
+  левый порт</span>, другая папка — обе работают одновременно
+  в двух вкладках.</p>
+  <p><b>Ключевые вопросы:</b> почему правка <code>&lt;title&gt;</code>
+  видна без пересборки (bind mount, не COPY) · почему два nginx
+  на порту 80 не конфликтуют (у каждого свой 80 внутри, снаружи —
+  разные порты; разминка demo03).</p>
 </section>
 
 <section class="slide">

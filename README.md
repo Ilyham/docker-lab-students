@@ -43,7 +43,7 @@
 | `lab2/task05-broken-compose` | Детектив: чиним чужие compose-файлы |
 | `lab2/task06-container-hunt` | Охота за контейнерами: разведка по следам |
 | `lab2/task07-own-project` | Свой скрипт в образ, docker save/load |
-| `lab2/task08-game` | Игра 2048 на nginx + сервер Minecraft |
+| `lab2/task08-game` | Браузерные игры: 2048, Hextris, Floppy Bird |
 
 **Pro-уровень**
 
